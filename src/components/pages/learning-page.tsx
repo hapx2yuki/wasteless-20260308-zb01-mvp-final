@@ -29,7 +29,9 @@ export function LearningPage() {
   const [view, setView] = useState("store");
   const resource = useApiResource<LearningReviewPayload>(
     "/api/learning-review",
-    (payload) => payload as LearningReviewPayload,
+    (payload) =>
+      ((payload as { data?: LearningReviewPayload }).data ??
+        payload) as LearningReviewPayload,
   );
 
   const merged = useMemo(

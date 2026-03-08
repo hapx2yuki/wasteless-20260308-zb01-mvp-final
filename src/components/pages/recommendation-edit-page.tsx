@@ -57,7 +57,9 @@ export function RecommendationEditPage() {
     useState<RecommendationSimulation | null>(null);
   const resource = useApiResource<RecommendationEditPayload>(
     `/api/recommendations/${params.id}/edit`,
-    (payload) => payload as RecommendationEditPayload,
+    (payload) =>
+      ((payload as { data?: RecommendationEditPayload }).data ??
+        payload) as RecommendationEditPayload,
   );
 
   const form = useForm<FormValues>({

@@ -34,7 +34,9 @@ export function RecommendationDetailPage() {
   const params = useParams<{ id: string }>();
   const resource = useApiResource<RecommendationDetailPayload>(
     `/api/recommendations/${params.id}`,
-    (payload) => payload as RecommendationDetailPayload,
+    (payload) =>
+      ((payload as { data?: RecommendationDetailPayload }).data ??
+        payload) as RecommendationDetailPayload,
   );
 
   const detail = useMemo(() => resource.data, [resource.data]);
